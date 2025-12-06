@@ -1,0 +1,128 @@
+#canvas{
+    background-image: url(test.png) ;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    z-index: -1;
+}
+
+.title{
+    position: absolute; /* 設定定位，例如放在左上角 */
+    bottom: 0; 
+    left: 0;
+    right: 0; 
+    text-align: center;
+    color: #d70000; /* 假設背景是深色 */
+
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: bolder;
+    font-size: 10vw;
+    letter-spacing: 0.1em;
+    
+}
+
+.menu-context{
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: bold;
+    font-style: normal;
+    font-weight: 200;
+}
+
+/* 重置基礎樣式 */
+body {
+    margin: 0;
+    overflow: visible; /* 隱藏滾動條，確保全屏 */
+    color: rgb(255, 255, 255);
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: bold;
+    font-style: normal;
+}
+
+
+
+/* 2. UI 覆蓋層設置 */
+.ui-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+}
+
+.menu-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 120; /* 確保它在最上層 */
+    padding: 20px; /* 增加懸停區域 */
+    pointer-events: all; 
+}
+
+.main-menu {
+    /* ... 保持您的背景、過渡等樣式 ... */
+    
+    /* 確保初始狀態是隱藏的 */
+    transform: translateX(100%); 
+    opacity: 0;
+    pointer-events: none;
+    
+    /* 相對於 .menu-wrapper 定位 */
+    position: absolute; 
+    top: 40px; /* 顯示在 ICON 下方 */
+    right: 20px;
+}
+
+/* ✅ 修正懸停觸發：當滑鼠懸停在 .menu-wrapper 時，拉回 .main-menu */
+.menu-wrapper:hover .main-menu {
+    transform: translateX(0); 
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* 懸浮菜單 (使用 CSS 過渡實現懸浮動畫) */
+.menu-icon-button{
+    pointer-events: all; 
+    position: absolute;
+    top: 10px; /* 距離頂部 20px */
+    right: 0px; /* 距離右側 20px */
+    z-index: 110; /* 比菜單高一點點 */
+    cursor: pointer;
+}
+
+
+.menu-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 2.5em;
+    font-weight: 300;
+    font-style: normal;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    padding: 10px 0;
+    font-size: 1.2em;
+    transition: color 0.3s;
+}
+
+.menu-item:hover {
+    color: #d70000; /* 懸停時的亮色 */
+}
